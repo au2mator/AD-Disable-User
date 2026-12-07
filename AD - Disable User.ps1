@@ -11,6 +11,7 @@
 # v 1.2 applied v1.3 Template, code designs, Powershell 7 ready, au2mator 4.0
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, multi language end user texts, log levels)
+# v 2.1 Bugfixes: typo in log texts
 #
 # Init Release: 03.02.2020
 # Last Update: 07.12.2026
@@ -1028,7 +1029,7 @@ else {
 }
 Write-au2matorLog -Type DEBUG -Text "TargetUserLanguage: $TargetUser_Language"
 
-Write-au2matorLog -Type INFO -Text "Try to disbale AD User"
+Write-au2matorLog -Type INFO -Text "Try to disable AD User" # Fix v2.1: typo in log text
 
 try {
     if ($c_CheckImmediate -eq "True")
@@ -1054,7 +1055,7 @@ try {
     }
 }
 catch {
-    Write-au2matorLog -Type ERROR -Text "not able to disbale User"
+    Write-au2matorLog -Type ERROR -Text "not able to disable User" # Fix v2.1: typo in log text
     Write-au2matorLog -Type ERROR -Text "$($_.Exception.Message)"
 
     $Placeholders = @{ User = $c_User; Error = $_.Exception.Message }
